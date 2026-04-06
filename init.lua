@@ -39,6 +39,7 @@ vim.keymap.set("n", "<leader>o", function()
 	MiniFiles.open(vim.api.nvim_buf_get_name(0), false)
 	MiniFiles.reveal_cwd()
 end) 
+vim.keymap.set('n', '<leader>cr', vim.lsp.buf.rename)
 
 -- use tab for both auto-complete and snippets
 local map_multistep = require('mini.keymap').map_multistep
