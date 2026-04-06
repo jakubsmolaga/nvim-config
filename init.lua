@@ -29,7 +29,9 @@ require('mini.diff').setup() -- highlight modified lines
 -- basic keymaps
 vim.keymap.set('n', '<leader><space>', MiniPick.builtin.files)
 vim.keymap.set('n', '<leader>g', MiniPick.builtin.grep_live)
-vim.keymap.set('n', '<leader>e', MiniFiles.open)
+vim.keymap.set('n', '<leader>e', function(...)
+	if not MiniFiles.close() then MiniFiles.open(...) end
+end)
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
 vim.keymap.set('n', '<leader>cd', vim.diagnostic.open_float)
 vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action)
