@@ -32,6 +32,7 @@ vim.keymap.set('n', '<leader>g', MiniPick.builtin.grep_live)
 vim.keymap.set('n', '<leader>e', MiniFiles.open)
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
 vim.keymap.set('n', '<leader>cd', vim.diagnostic.open_float)
+vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action)
 
 -- use tab for both auto-complete and snippets
 local map_multistep = require('mini.keymap').map_multistep
@@ -40,13 +41,8 @@ map_multistep({ 'i', 's' }, '<S-Tab>', { 'vimsnippet_prev', 'pmenu_prev' })
 
 -- get better CR behavior with auto-complete
 _G.cr_action = function()
-  -- If there is selected item in popup, accept it with <C-y>
   if vim.fn.complete_info()['selected'] ~= -1 then return '\25' end
-  -- Fall back to plain `<CR>`. You might want to customize according
-  -- to other plugins. For example if 'mini.pairs' is set up, replace
-  -- next line with `return MiniPairs.cr()`
   return MiniPairs.cr()
-  -- return '\r'
 end
 
 vim.keymap.set('i', '<CR>', 'v:lua.cr_action()', { expr = true })
